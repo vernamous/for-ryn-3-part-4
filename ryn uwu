@@ -1,26 +1,50 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
+<meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Ryn, Be My Valentine?</title>
+<title>Valentine for Ryn</title>
 <style>
-*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;background:linear-gradient(145deg,#fff8f4,#f6e5eb,#eaf1e9);font-family:system-ui;color:#402735;padding:18px;overflow:hidden}.card{width:min(420px,100%);padding:22px;text-align:center;background:#fffffff2;border-radius:24px;box-shadow:0 15px 40px #70485a22;z-index:2}.photo{height:220px;border:2px dashed #df9db3;border-radius:16px;display:grid;place-items:center;overflow:hidden;background:#fff3f6}.photo img{width:100%;height:100%;object-fit:cover;display:none}label{display:block;margin:12px;color:#a0395c;font-weight:bold;cursor:pointer}input{display:none}h1{font-size:clamp(1.5rem,7vw,2rem);margin:10px 0}p{line-height:1.5}.buttons{display:flex;justify-content:center;gap:16px;margin:24px}button{border:0;border-radius:50px;padding:13px 28px;font-size:1rem;font-weight:bold;cursor:pointer;touch-action:manipulation;transition:.2s}#yes{background:#c84970;color:white}#no{background:#f0e0e7;color:#813550}.status{min-height:24px;color:#a0395c;font-weight:bold}#win{display:none;position:fixed;inset:0;background:#080d24;color:white;text-align:center;place-items:end center;padding:20px;z-index:5}canvas{position:absolute;inset:0;width:100%;height:100%}.caption{position:relative;max-width:600px;text-shadow:0 2px 12px #000}.caption h2{color:#ff9eb2}.caption p{color:#ffd2dc}.caption small{color:#aaa4ba}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:linear-gradient(135deg,#fff7f2,#f6e4ea,#e8f0e7);font-family:Arial,sans-serif;color:#432b36;display:grid;place-items:center;padding:18px;overflow:hidden}.card{width:min(420px,100%);padding:24px 20px;text-align:center;background:#fffffff5;border-radius:24px;box-shadow:0 12px 35px #70405225}.photo{height:210px;border:2px dashed #d895aa;border-radius:16px;display:grid;place-items:center;overflow:hidden;color:#a04765}.photo img{display:none;width:100%;height:100%;object-fit:cover}.upload{display:block;margin:12px;color:#a04765;font-weight:bold;cursor:pointer}input{display:none}h1{font-size:clamp(1.5rem,7vw,2rem);margin:14px 0 8px}p{line-height:1.5}.buttons{display:flex;justify-content:center;gap:16px;margin:24px 0}button{border:0;border-radius:40px;padding:14px 28px;font-size:16px;font-weight:bold;cursor:pointer;touch-action:manipulation;transition:.2s}#yes{background:#c94b73;color:white}#no{background:#e9dce2;color:#71364d}.status{height:24px;color:#a04765;font-weight:bold}#celebrate{display:none;position:fixed;inset:0;background:#070d25;color:white;text-align:center;place-items:end center;padding:22px;z-index:5}canvas{position:absolute;inset:0;width:100%;height:100%}.caption{position:relative;max-width:600px;text-shadow:0 2px 12px #000}.caption h2{color:#ff9daf}.caption p{color:#ffd4dc}.caption small{color:#aaa7bd}
 </style>
 </head>
 <body>
-<section class="card" id="ask">
-<div class="photo"><span id="hint">Add a picture</span><img id="preview"></div>
-<label>Choose a picture<input id="file" type="file" accept="image/*"></label>
+<main class="card" id="ask">
+<div class="photo"><span id="hint">Add a picture of us</span><img id="photo"></div>
+<label class="upload">Choose a picture<input id="file" type="file" accept="image/*"></label>
 <h1>Ryn, would you be my Valentine?</h1>
-<p>Fashionably late, still meant it—what do you say?</p>
+<p>Fashionably late, but I still meant it.</p>
 <div class="buttons"><button id="yes">Yes</button><button id="no">No</button></div>
 <div class="status" id="status"></div>
-</section>
-<section id="win"><canvas id="canvas"></canvas><div class="caption"><h2>Ryn, officially my Valentine!</h2><p>If I had a single flower for every time I think about you, I could walk forever in my garden.</p><small>this is what happens when I hyperfixate/get bored lmao</small></div></section>
+</main>
+
+<main id="celebrate"><canvas id="canvas"></canvas><div class="caption">
+<h2>Ryn, officially my Valentine!</h2>
+<p>If I had a single flower for every time I think about you, I could walk forever in my garden.</p>
+<small>this is what happens when I hyperfixate/get bored lmao</small>
+</div></main>
+
 <script>
-const $=id=>document.getElementById(id),file=$('file'),img=$('preview');file.onchange=()=>{if(file.files[0]){img.src=URL.createObjectURL(file.files[0]);img.style.display='block';$('hint').style.display='none'}};let ys=1,ns=1,n=0,msg=['Yes just got bigger.','Try Yes, Ryn.','No is shrinking…','Just tap Yes.'];$('no').onclick=()=>{ys=Math.min(ys+.2,2.3);ns=Math.max(ns-.15,.25);$('yes').style.transform=`scale(${ys})`;$('no').style.transform=`scale(${ns})`;$('status').textContent=msg[Math.min(n++,3)]};$('yes').onclick=()=>{$('ask').style.display='none';$('win').style.display='grid';draw()};
-function draw(){let c=$('canvas'),x=c.getContext('2d'),a=0;function size(){c.width=innerWidth*devicePixelRatio;c.height=innerHeight*devicePixelRatio;x.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0)}addEventListener('resize',size);size();function loop(){let w=innerWidth,h=innerHeight;x.clearRect(0,0,w,h);x.fillStyle='#fff1c9';for(let i=0;i<120;i++){x.beginPath();x.arc((i*83)%w,(i*47)%h,1.4,0,7);x.fill()}x.save();x.translate(w/2,h*.45);x.rotate(a);let s=Math.min(w,h)/520;x.scale(s,s);x.strokeStyle='#4d8b55';x.lineWidth=5;for(let i=0;i<9;i++){let q=i/8*6.28;x.beginPath();x.moveTo(0,180);x.lineTo(Math.cos(q)*110,Math.sin(q)*95);x.stroke()}for(let i=0;i<16;i++){let q=i/16*6.28,px=Math.cos(q)*105,pz=Math.sin(q)*78;for(let j=0;j<6;j++){let t=j*1.047;x.fillStyle=i%3?'#ffd1df':'#fff0b8';x.beginPath();x.ellipse(px,pz,20,48,t,.2,6.3);x.fill()}x.fillStyle='#e8ac3d';x.beginPath();x.arc(px,pz,13,0,7);x.fill()}x.restore();a+=.006;requestAnimationFrame(loop)}loop()}
+const $=id=>document.getElementById(id),file=$('file'),photo=$('photo');
+file.onchange=()=>{let f=file.files[0];if(f){photo.src=URL.createObjectURL(f);photo.style.display='block';$('hint').style.display='none'}};
+let ys=1,ns=1,count=0,msg=['Yes is getting bigger.','Are you sure?','No is getting tiny.','Just choose Yes, Ryn.'];
+$('no').onclick=()=>{ys=Math.min(ys+.2,2.4);ns=Math.max(ns-.15,.25);$('yes').style.transform=`scale(${ys})`;$('no').style.transform=`scale(${ns})`;$('status').textContent=msg[Math.min(count++,3)]};
+$('yes').onclick=()=>{$('ask').style.display='none';$('celebrate').style.display='grid';animate()};
+function animate(){
+let c=$('canvas'),x=c.getContext('2d'),angle=0;
+function resize(){let d=devicePixelRatio||1;c.width=innerWidth*d;c.height=innerHeight*d;x.setTransform(d,0,0,d,0,0)}
+addEventListener('resize',resize);resize();
+function frame(){
+let w=innerWidth,h=innerHeight;x.clearRect(0,0,w,h);
+x.fillStyle='#fff0bd';for(let i=0;i<140;i++){x.beginPath();x.arc((i*97)%w,(i*53)%h,1.3,0,7);x.fill()}
+x.save();x.translate(w/2,h*.42);x.rotate(angle);let s=Math.min(w,h)/520;x.scale(s,s);
+x.strokeStyle='#4f8c58';x.lineWidth=6;
+for(let i=0;i<18;i++){let a=i*Math.PI*2/18;x.beginPath();x.moveTo(0,155);x.lineTo(Math.cos(a)*105,Math.sin(a)*75);x.stroke()}
+for(let i=0;i<18;i++){let a=i*Math.PI*2/18,px=Math.cos(a)*105,pz=Math.sin(a)*75;
+for(let j=0;j<6;j++){x.fillStyle=i%3?'#ffd0df':'#fff4cf';x.beginPath();x.ellipse(px,pz,19,45,j*Math.PI/3,0,7);x.fill()}
+x.fillStyle='#e6ac3b';x.beginPath();x.arc(px,pz,12,0,7);x.fill()}
+x.restore();angle+=.006;requestAnimationFrame(frame)}frame()
+}
 </script>
 </body>
 </html>
