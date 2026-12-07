@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+  <title>Fashionably Late Valentine</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100dvh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #fff0f5;
+      color: #2b1922;
+      padding: 16px;
+      overflow-x: hidden;
+    }
+
+    .card {
+      background: #ffffff;
+      border-radius: 22px;
+      padding: 22px 18px 26px;
+      max-width: 420px;
+      width: 100%;
+      text-align: center;
+      box-shadow: 0 12px 30px rgba(190, 24, 93, 0.12);
+    }
+
+    .photo-box {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      border-radius: 16px;
+      background: #ffe4ec;
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      margin-bottom: 12px;
+      border: 2px dashed #f472b6;
+      padding: 12px;
+    }
+
+    .photo-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: none;
+      border-radius: 12px;
+    }
+
+    .upload-label {
+      display: inline-block;
+      margin-bottom: 14px;
+      font-size: 13px;
+      font-weight: 600;
+      color: #be185d;
+      cursor: pointer;
+      text-decoration: underline;
+      padding: 4px 8px;
+    }
+
+    input[type="file"] {
+      display: none;
+    }
+
+    h2 {
+      margin: 6px 0 8px;
+      font-size: clamp(1.35rem, 5vw, 1.65rem);
+      line-height: 1.25;
+    }
+
+    p {
+      margin: 0 auto;
+      max-width: 34ch;
+      font-size: clamp(0.95rem, 4vw, 1.05rem);
+      line-height: 1.5;
+      color: #4a2c3a;
+    }
+
+    .buttons {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 14px;
+      margin-top: 22px;
+      min-height: 72px;
+    }
+
+    button {
+      border: none;
+      border-radius: 999px;
+      padding: 13px 26px;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      touch-action: manipulation;
+      transform-origin: center;
+      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease;
+    }
+
+    #yesBtn {
+      background: #e11d48;
+      color: #ffffff;
+      z-index: 2;
+    }
+
+    #noBtn {
+      background: #fce7f3;
+      color: #9d174d;
+      z-index: 1;
+    }
+
+    #statusNote {
+      margin-top: 14px;
+      font-size: 0.9rem;
+      min-height: 1.2em;
+      color: #be185d;
+      font-weight: 600;
+    }
+
+    #celebration {
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="card" id="askCard">
+    <div class="photo-box">
+      <span id="placeholderText">Add your photo below</span>
+      <img id="previewImg" alt="Valentine photo" />
+    </div>
+
+    <label class="upload-label" for="photoInput">Choose a picture</label>
+    <input type="file" id="photoInput" accept="image/*" />
+
+    <h2>Fashionably Late Valentine?</h2>
+    <p>Valentine's already passed, so consider this a belated official ask. Be my Valentine?</p>
+
+    <div class="buttons">
+      <button id="yesBtn" type="button">Yes</button>
+      <button id="noBtn" type="button">No</button>
+    </div>
+
+    <div id="statusNote" aria-live="polite"></div>
+  </div>
+
+  <div class="card" id="celebration">
+    <h2>Officially Approved!</h2>
+    <p>Better late than never. Let's make up for the missed date soon.</p>
+  </div>
+
+  <script>
+    const photoInput = document.getElementById('photoInput');
+    const previewImg = document.getElementById('previewImg');
+    const placeholderText = document.getElementById('placeholderText');
+    const noBtn = document.getElementById('noBtn');
+    const yesBtn = document.getElementById('yesBtn');
+    const statusNote = document.getElementById('statusNote');
+    const askCard = document.getElementById('askCard');
+    const celebration = document.getElementById('celebration');
+
+    let yesScale = 1;
+    let noScale = 1;
+    let noClicks = 0;
+
+    const noMessages = [
+      "Oops, that made 'Yes' bigger.",
+      "Still late, still asking—try the big red button.",
+      "'No' is shrinking fast...",
+      "Almost gone! Just hit Yes."
+    ];
+
+    photoInput.addEventListener('change', (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      previewImg.src = URL.createObjectURL(file);
+      previewImg.style.display = 'block';
+      placeholderText.style.display = 'none';
+    });
+
+    noBtn.addEventListener('click', () => {
+      noClicks++;
+      yesScale = Math.min(yesScale + 0.22, 2.4);
+      noScale = Math.max(noScale - 0.16, 0.25);
+
+      yesBtn.style.transform = `scale(${yesScale})`;
+      noBtn.style.transform = `scale(${noScale})`;
+      statusNote.textContent = noMessages[(noClicks - 1) % noMessages.length];
+
+      if (noScale <= 0.25) {
+        noBtn.style.opacity = '0.35';
+      }
+    });
+
+    yesBtn.addEventListener('click', () => {
+      askCard.style.display = 'none';
+      celebration.style.display = 'block';
+    });
+  </script>
+</body>
+</html>
